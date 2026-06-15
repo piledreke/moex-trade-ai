@@ -1,4 +1,4 @@
-"""Shared Arena portfolio parsing for team-13 and MoexTradingAgent."""
+"""Shared Arena portfolio parsing for trader and tech-advisor."""
 
 from __future__ import annotations
 
