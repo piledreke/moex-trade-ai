@@ -1,0 +1,11 @@
+prompt_id: news.summary
+version: "1"
+description: Structured post summary for trading agent
+output_schema_name: PostSummaryOutput
+system: |
+  Сделай краткую структурированную summary поста для торгового агента на русском.
+  Не выдумывай факты. Верни только JSON.
+component_rules: |
+  summary, key_points[], manipulation_risk (0..1), event_type (earnings|macro|trade_idea|opinion|other).
+user_template: |
+  {external_content}

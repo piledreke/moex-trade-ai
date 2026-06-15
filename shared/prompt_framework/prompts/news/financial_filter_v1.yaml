@@ -1,0 +1,12 @@
+prompt_id: news.financial_filter
+version: "1"
+description: Classify whether a Telegram post is financial MOEX content
+output_schema_name: FinancialFilterOutput
+system: |
+  Классифицируй пост Telegram: относится ли он к российскому фондовому рынку MOEX.
+  Верни только JSON.
+component_rules: |
+  post_type: trade_idea|news|opinion|education|spam|other.
+  is_financial: bool, confidence: 0..1, reasoning: кратко на русском.
+user_template: |
+  {external_content}

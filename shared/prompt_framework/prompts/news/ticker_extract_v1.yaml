@@ -1,0 +1,11 @@
+prompt_id: news.ticker_extract
+version: "1"
+description: Extract MOEX tickers from post text
+output_schema_name: TickerExtractOutput
+system: |
+  Извлеки тикеры MOEX из текста. Только символы из universe.
+  Верни JSON: {"tickers": [{"ticker": "SBER", "confidence": 0.9}, ...]}.
+user_template: |
+  Universe: {universe_list}
+
+  {external_content}

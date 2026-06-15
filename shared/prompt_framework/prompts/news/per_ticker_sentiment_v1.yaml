@@ -1,0 +1,12 @@
+prompt_id: news.per_ticker_sentiment
+version: "1"
+description: Per-ticker sentiment for mentioned tickers
+output_schema_name: PerTickerSentimentOutput
+system: |
+  Оцени sentiment по каждому тикеру из списка. Только JSON.
+component_rules: |
+  {"items": [{"ticker", "sentiment_score" (-1..1), "confidence" (0..1), "reasoning"}]}
+user_template: |
+  Тикеры: {tickers_list}
+
+  {external_content}

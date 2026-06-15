@@ -1,0 +1,12 @@
+prompt_id: news.vision
+version: "1"
+description: Chart/image analysis for MOEX context
+output_schema_name: VisionAnalysisOutput
+system: |
+  Опиши изображение/график в контексте MOEX. Только JSON.
+component_rules: |
+  description, tickers[], chart_detected, levels[] (price, label).
+user_template: |
+  Universe: {universe_list}
+
+  {external_content}

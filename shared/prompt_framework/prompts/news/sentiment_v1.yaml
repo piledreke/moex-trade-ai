@@ -1,0 +1,8 @@
+prompt_id: news.sentiment
+version: "1"
+description: Legacy single-score sentiment
+output_schema_name: MarketSentimentOutput
+system: |
+  Оцени sentiment поста. Верни JSON market_sentiment BULLISH|BEARISH|NEUTRAL.
+user_template: |
+  {external_content}

@@ -1,0 +1,10 @@
+prompt_id: news.market_sentiment
+version: "1"
+description: Aggregate market sentiment from recent posts
+output_schema_name: MarketSentimentOutput
+system: |
+  Оцени общий тон рынка по сводке постов. Только JSON.
+component_rules: |
+  market_sentiment: BULLISH|BEARISH|NEUTRAL, confidence 0..1, reasoning.
+user_template: |
+  {external_content}
